@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: kit-documentos-hof
+    restart: unless-stopped
+    # Sem porta pública: o Caddy do formulário (/opt/formulario-arco) encaminha
+    # materiais.arcohof.com/kit-documentos-hof/* para kit-documentos-hof:80.
+    networks:
+      - proxy
+networks:
+  proxy:
+    name: formulario-arco_default
+    external: true

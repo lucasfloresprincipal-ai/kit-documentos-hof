@@ -447,7 +447,7 @@ fbq('track','PageView');
 </head>
 <body>
 
-<div class="promo" id="promo"><b>Oferta disponível somente hoje.</b><a class="checkout" href="#comprar">Garantir por R$ 47 ›</a></div>
+<div class="promo" id="promo"><b>Oferta disponível somente hoje.</b><a class="checkout" href="#comprar">Garantir por R$ 147 ›</a></div>
 
 
 <header class="hero" id="inicio">
@@ -480,7 +480,7 @@ fbq('track','PageView');
   </div>
   <div class="wrap hero-buy">
     <div class="ctas">
-      <a class="btn lg checkout" href="#comprar">Quero o meu kit por R$ 47</a>
+      <a class="btn lg checkout" href="#comprar">Quero o meu kit por R$ 147</a>
       <a class="more" href="#por-dentro">Ver o que vem dentro</a>
     </div>
     <p class="note">Pagamento único · Word, Google Docs, Canva e PDF · 7 dias de garantia</p>
@@ -666,7 +666,7 @@ fbq('track','PageView');
       <div class="panel rv">
         <h3>Kit Documentos para HOF</h3>
         <p class="by">por Lari Leme</p>
-        <div class="price"><b>R$ 47</b><s id="fromPrice"></s></div>
+        <div class="price"><b>R$ 147</b><s id="fromPrice"></s></div>
         <p class="pay">À vista no Pix ou parcelado no cartão. Pagamento único.</p>
         <ul class="incl" id="incl"></ul>
         <a class="btn lg full checkout" href="#comprar">Comprar agora</a>
@@ -697,7 +697,7 @@ fbq('track','PageView');
     <div class="final rv">
       <div class="fpic"><img src="img/lari-clinica.jpg" alt="" loading="lazy"></div>
       <h2>Abriu. Colocou a logo. <span class="g">Usou.</span></h2>
-      <div class="ctas"><a class="btn lg checkout" href="#comprar">Comprar por R$ 47</a><a class="more" href="#duvidas">Ainda tenho dúvidas</a></div>
+      <div class="ctas"><a class="btn lg checkout" href="#comprar">Comprar por R$ 147</a><a class="more" href="#duvidas">Ainda tenho dúvidas</a></div>
       <p class="note">Pagamento único · 7 dias de garantia</p>
     </div>
   </div>
@@ -712,7 +712,7 @@ fbq('track','PageView');
 
 <div class="sbar" id="sbar">
   <div class="wide">
-    <div><b>Kit Documentos para HOF</b><span>Mais de 40 documentos · R$ 47</span></div>
+    <div><b>Kit Documentos para HOF</b><span>Mais de 40 documentos · R$ 147</span></div>
     <a class="btn checkout" href="#comprar">Comprar</a>
   </div>
 </div>
@@ -896,7 +896,7 @@ fbq('track','PageView');
   document.querySelectorAll('.checkout').forEach(a => {
     a.href = HREF;
     a.addEventListener('click', () => {
-      if (window.fbq) fbq('track','InitiateCheckout',{value:47,currency:'BRL',content_name:'Kit Documentos para HOF',content_category:VARIANT});
+      if (window.fbq) fbq('track','InitiateCheckout',{value:147,currency:'BRL',content_name:'Kit Documentos para HOF',content_category:VARIANT});
       if (window.umami) umami.track('checkout',{variante:VARIANT,utm_content:out.get('utm_content')});
     });
   });
@@ -907,7 +907,7 @@ fbq('track','PageView');
   });
   if (PRAZO) {
     const end = new Date(PRAZO), pr = $('#promo');
-    const tick = () => { const ms = end - new Date(); if (ms <= 0) { pr.textContent = 'O preço de lançamento terminou.'; return; } const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4); pr.innerHTML = `Preço de lançamento de <b>R$ 47</b> termina em <b>${d}d ${h}h ${m}min</b>`; };
+    const tick = () => { const ms = end - new Date(); if (ms <= 0) { pr.textContent = 'O preço de lançamento terminou.'; return; } const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4); pr.innerHTML = `Preço de lançamento de <b>R$ 147</b> termina em <b>${d}d ${h}h ${m}min</b>`; };
     tick(); setInterval(tick, 3e4);
   }
 

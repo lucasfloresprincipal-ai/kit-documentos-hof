@@ -434,6 +434,8 @@ html{scroll-padding-top:16px}
   .dup{display:none!important}
 }
 </style>
+<!-- Umami (dados.arcohof.com), o mesmo site das outras páginas do materiais -->
+<script defer src="https://dados.arcohof.com/script.js" data-website-id="e19461cd-9fd6-42f3-8e9a-6492cda1091b"></script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -451,7 +453,26 @@ fbq('track','PageView');
 <header class="hero" id="inicio">
   <div class="wrap load">
     <span class="eyebrow">Kit Documentos para HOF · por Lari Leme</span>
-    <h1>Mais de 40 documentos essenciais para HOF <span class="g">prontos para personalizar e usar na sua clínica.</span></h1>
+    <h1 id="heroH1">Mais de 40 documentos essenciais para HOF <span class="g">prontos para personalizar e usar na sua clínica.</span></h1>
+    <script>
+    /* Teste de promessa da hero: 5 variantes. Cada visitante vê sempre a mesma (guardada no navegador).
+       Para forçar uma: ?hero=a ... ?hero=e. A variante vai para o utm_content do checkout (kit-hero-x). */
+    (function(){
+      var H={
+        a:'Mais de 40 documentos essenciais para HOF <span class="g">prontos para personalizar e usar na sua clínica.</span>',
+        b:'O termo certo para cada procedimento. <span class="g">E a ficha, o mapa e o pós no mesmo padrão.</span>',
+        c:'Pare de montar documento do zero. <span class="g">Use os mesmos que eu uso na minha clínica.</span>',
+        d:'Padrão de clínica premium <span class="g">em cada papel que a paciente recebe.</span>',
+        e:'Toda a documentação da sua clínica de HOF <span class="g">por menos do que você cobra numa avaliação.</span>'
+      }, k=Object.keys(H), v=null;
+      try{ var q=(new URLSearchParams(location.search).get('hero')||'').toLowerCase(); if(H[q]) v=q; }catch(e){}
+      try{ if(!v){ var s=localStorage.getItem('kit_hero'); if(H[s]) v=s; } }catch(e){}
+      if(!v) v=k[Math.floor(Math.random()*k.length)];
+      try{ localStorage.setItem('kit_hero',v); }catch(e){}
+      window.HERO='kit-hero-'+v;
+      document.getElementById('heroH1').innerHTML=H[v];
+    })();
+    </script>
     <p class="sub">Os documentos que uso na minha rotina: termos por procedimento, fichas, mapas faciais e orientações pós. Sem criar nada do zero.</p>
   </div>
   <div class="hero-img" id="heroImg">
@@ -864,9 +885,26 @@ fbq('track','PageView');
   $('#faq').innerHTML = faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 
   /* checkout e prazo */
-  if (CHECKOUT !== '#comprar') document.querySelectorAll('.checkout').forEach(a => a.href = CHECKOUT);
-  /* pixel: clique em comprar = InitiateCheckout */
-  document.querySelectorAll('.checkout').forEach(a => a.addEventListener('click', () => { if (window.fbq) fbq('track','InitiateCheckout',{value:47,currency:'BRL',content_name:'Kit Documentos para HOF'}); }));
+  /* Checkout: igual às outras páginas do materiais. Repassa as UTMs do anúncio e marca a variante da hero
+     no fim do utm_content (ex.: anuncio-03__kit-hero-c). Na Hubla, as vendas aparecem com esse utm_content. */
+  const VARIANT = window.HERO || 'kit-hero-a';
+  const inq = new URLSearchParams(location.search), out = new URLSearchParams();
+  inq.forEach((v,k) => { if (/^(utm_|fbclid$|gclid$|ttclid$|src$|sck$)/.test(k) && v) out.set(k,v); });
+  const adc = inq.get('utm_content'); out.set('utm_content', adc ? adc+'__'+VARIANT : VARIANT);
+  if (!inq.get('utm_source')) { out.set('utm_source','direto'); out.set('utm_medium','organico'); }
+  const HREF = CHECKOUT + '?' + out.toString();
+  document.querySelectorAll('.checkout').forEach(a => {
+    a.href = HREF;
+    a.addEventListener('click', () => {
+      if (window.fbq) fbq('track','InitiateCheckout',{value:47,currency:'BRL',content_name:'Kit Documentos para HOF',content_category:VARIANT});
+      if (window.umami) umami.track('checkout',{variante:VARIANT,utm_content:out.get('utm_content')});
+    });
+  });
+  /* visita por variante (Umami + evento personalizado no pixel) */
+  window.addEventListener('load', () => {
+    if (window.umami) umami.track('hero',{variante:VARIANT});
+    if (window.fbq) fbq('trackCustom','HeroVisto',{variante:VARIANT});
+  });
   if (PRAZO) {
     const end = new Date(PRAZO), pr = $('#promo');
     const tick = () => { const ms = end - new Date(); if (ms <= 0) { pr.textContent = 'O preço de lançamento terminou.'; return; } const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4); pr.innerHTML = `Preço de lançamento de <b>R$ 47</b> termina em <b>${d}d ${h}h ${m}min</b>`; };
